@@ -1,0 +1,77 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="calc2.css">
+    </head>
+    <body>
+        <h1> Welcome to my first calculator </h1>
+
+        <div id="main-container">
+            <!-- Left Side: Inputs and Button -->
+            <div id="left-panel">
+                <p>Enter your First Number :</p>
+                <div><input type="number" id="num1"></div>
+                <br>
+                <p>Enter your Second Number :</p>
+                <div><input type="number" id="num2"></div>
+                <br>
+
+                <!-- Number Keypad -->
+                <div id="numpad">
+                    <button class="numbtn">1</button>
+                    <button class="numbtn">2</button>
+                    <button class="numbtn">3</button>
+                    <button class="numbtn">4</button>
+                    <button class="numbtn">5</button>
+                    <button class="numbtn">6</button>
+                    <button class="numbtn">7</button>
+                    <button class="numbtn">8</button>
+                    <button class="numbtn">9</button>
+                    <button class="numbtn" id="numZero">0</button>
+                </div>
+
+                <div id="btn-row">
+                    <button id="addBtn">Calculate</button>
+                    <button id="clearBtn">Clear</button>
+                    <button id="cancelBtn">Cancel</button>
+                    <button id="allClearBtn">All Clear</button>
+                </div>
+                <p id="result"></p>
+            </div>
+
+            <!-- Right Side: Operation Switches -->
+            <div id="right-panel">
+                <p class="panel-title">Select Operations</p>
+
+                <label class="switch-box" id="switch-add">
+                    <input type="checkbox" id="chkAdd" checked>
+                    <span class="switch-label">Addition</span>
+                </label>
+
+                <label class="switch-box" id="switch-sub">
+                    <input type="checkbox" id="chkSub" checked>
+                    <span class="switch-label">Subtraction</span>
+                </label>
+
+                <label class="switch-box" id="switch-mul">
+                    <input type="checkbox" id="chkMul" checked>
+                    <span class="switch-label">Multiplication</span>
+                </label>
+
+                <label class="switch-box" id="switch-div">
+                    <input type="checkbox" id="chkDiv" checked>
+                    <span class="switch-label">Division</span>
+                </label>
+
+                <!-- Results Section -->
+                <div id="results-wrapper">
+                    <p id="addres"></p>
+                    <p id="subres"></p>
+                    <p id="mulres"></p>
+                    <p id="divres"></p>
+                </div>
+            </div>
+        </div>
+
+        <script src="calc2.js"></script>
+    </body>
+</html>

@@ -1,0 +1,241 @@
+body {
+    background-color: aqua;
+}
+
+h1 {
+    text-align: center;
+    color: red;
+    font-size: 50px;
+}
+
+p {
+    text-align: center;
+    font-size: 24px;
+}
+
+div {
+    text-align: center;
+}
+
+/* ---- Two-column layout ---- */
+#main-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 10px auto;
+    max-width: 900px;
+}
+
+#left-panel {
+    flex: 1;
+    min-width: 280px;
+    max-width: 430px;
+}
+
+#right-panel {
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* ---- Switch Toggle Boxes ---- */
+.switch-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 250px;
+    padding: 12px 18px;
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 20px;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px gray;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.15s;
+    user-select: none;
+}
+
+.switch-box:hover {
+    transform: scale(1.03);
+}
+
+/* Hide the default checkbox */
+.switch-box input[type="checkbox"] {
+    display: none;
+}
+
+/* Custom toggle switch track */
+.switch-box .switch-label {
+    position: relative;
+    padding-right: 55px;
+}
+
+.switch-box .switch-label::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    transition: background-color 0.3s;
+}
+
+/* Toggle knob */
+.switch-box .switch-label::before {
+    content: "";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    transition: right 0.3s;
+    z-index: 1;
+}
+
+/* When checked: move knob right and change track color */
+.switch-box input[type="checkbox"]:checked + .switch-label::before {
+    right: 2px;
+}
+
+.switch-box input[type="checkbox"]:checked + .switch-label::after {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Dim the box when unchecked */
+.switch-box:has(input:not(:checked)) {
+    background-color: #999;
+}
+
+/* ---- Button ---- */
+button {
+    width: auto;
+    height: auto;
+    padding: 12px 30px;
+    font-size: 24px;
+    background-color: #ff4d4d;
+    color: white;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    line-height: 45px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px gray;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ---- Button Row (Calculate / Clear / Cancel / All Clear) ---- */
+#btn-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin: 20px auto;
+}
+
+#btn-row button {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+/* ---- Number Keypad ---- */
+#numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 260px;
+    margin: 20px auto;
+}
+
+.numbtn {
+    width: 100%;
+    padding: 12px 0;
+    margin: 0;
+    box-sizing: border-box;
+    line-height: normal;
+}
+
+#numZero {
+    grid-column: 2;
+}
+
+/* ---- Input Fields ---- */
+#num1, #num2 {
+    width: 200px;
+    height: 35px;
+    font-size: 24px;
+    background-color: #0c5c9dee;
+    color: white;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    line-height: 45px;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px gray;
+    border: none;
+}
+
+/* ---- Result error ---- */
+#result {
+    width: 250px;
+    height: auto;
+    padding: 10px;
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 24px;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    line-height: 45px;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px gray;
+    display: none;
+}
+
+/* ---- Results Row (now nested under the switches) ---- */
+#results-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    width: 100%;
+}
+
+#results-wrapper p {
+    display: none;
+}
